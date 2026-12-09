@@ -5,6 +5,7 @@ hide_title: false
 description: senseBox OLED Display
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
 import display from '@site/static/img/hardware-bilder/oled/display.png'
 import TutorialPorts from '@site/src/components/TutorialPorts/TutorialPorts'
@@ -108,9 +109,22 @@ Mit dem senseBox OLED Display lassen sich auf 128x64 Pixeln Messwerte, Statusmel
                 Informationen nicht übereinander geschrieben werden.
                 </p>
 
-                <img
-                src="/img/blockly-bilder/display/blockly-display-1.svg"
-                alt="Text/Zahl anzeigen"
+                <BlocklyFrame
+                  height={204}
+                  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+                  <block type="arduino_functions" x="0" y="0">
+                    <statement name="SETUP_FUNC">
+                      <block type="sensebox_display_beginDisplay"></block>
+                    </statement>
+                    <statement name="LOOP_FUNC">
+                      <block type="sensebox_display_show">
+                        <next>
+                          <block type="sensebox_display_clearDisplay"></block>
+                        </next>
+                      </block>
+                    </statement>
+                  </block>
+                </xml>`}
                 />
 
                 <h3>Text/Zahl anzeigen</h3>
@@ -121,9 +135,16 @@ Mit dem senseBox OLED Display lassen sich auf 128x64 Pixeln Messwerte, Statusmel
                 <code>Zeige auf Display</code>-Blocks.
                 </p>
 
-                <img width="188"
-                src="/img/blockly-bilder/display/blockly-display-2.svg"
-                alt="Text/Zahl anzeigen"
+                <BlocklyFrame
+                  height={181}
+                  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+                  <block type="sensebox_display_printDisplay">
+                    <field name="COLOR">WHITE,BLACK</field>
+                    <field name="SIZE">1</field>
+                    <field name="X">0</field>
+                    <field name="Y">0</field>
+                  </block>
+                </xml>`}
                 />
 
                 <p>
@@ -156,10 +177,43 @@ Mit dem senseBox OLED Display lassen sich auf 128x64 Pixeln Messwerte, Statusmel
                 </li>
                 </ul>
 
-                <img
-                src="/img/blockly-bilder/display/blockly-display-3.svg"
-                width="622"
-                alt="Text/Zahl anzeigen"
+                <BlocklyFrame
+                  height={407}
+                  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+                  <block type="sensebox_display_printDisplay" x="0" y="0">
+                    <field name="COLOR">WHITE,BLACK</field>
+                    <field name="SIZE">1</field>
+                    <field name="X">0</field>
+                    <field name="Y">0</field>
+                    <value name="printDisplay">
+                      <block type="text">
+                        <field name="TEXT">Hallo Welt!</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block type="sensebox_display_printDisplay" x="360" y="0">
+                    <field name="COLOR">WHITE,BLACK</field>
+                    <field name="SIZE">1</field>
+                    <field name="X">0</field>
+                    <field name="Y">0</field>
+                    <value name="printDisplay">
+                      <block type="math_number">
+                        <field name="NUM">999</field>
+                      </block>
+                    </value>
+                  </block>
+                  <block type="sensebox_display_printDisplay" x="0" y="200">
+                    <field name="COLOR">WHITE,BLACK</field>
+                    <field name="SIZE">1</field>
+                    <field name="X">0</field>
+                    <field name="Y">0</field>
+                    <value name="printDisplay">
+                      <block type="sensebox_sensor_temp_hum">
+                        <field name="NAME">Temperature</field>
+                      </block>
+                    </value>
+                  </block>
+                </xml>`}
                 />
             </>
         )

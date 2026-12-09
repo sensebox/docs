@@ -3,10 +3,9 @@ sidebar_position: 25
 title: Solar-Set
 hide_title: false
 description: senseBox Solarmodul Erweiterung
-slug: /hardware/accessoires/solar_set
 ---
 
-import ProgrammingTabs from '@site/src/components/ProgrammingTabs/ProgrammingTabs'
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import Admonition from "@theme/Admonition";
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
 import solar from '@site/static/img/hardware-bilder/solar/solar.png'
@@ -15,7 +14,7 @@ import TutorialPorts from '@site/src/components/TutorialPorts/TutorialPorts'
 
 # Solar-Set
 
-Das Solar-Set ermöglicht es, die senseBox autark mit Strom zu versorgen.
+Das Solar-Set ermöglicht es, die senseBox autark mit Strom zu versorgen. 
 Das Set besteht aus einem Solarpanel, einem Laderegler (Powerbooster) und zwei LiPo-Akkus. Das Set ist ideal für den Einsatz im Freien, wo eine Stromversorgung über das Netz nicht möglich ist.
 
 <ImageWithText src={solar} alt="Solar-Set" title="Solar-Set" />
@@ -45,7 +44,7 @@ Das Solarmodul wird mit einem Kabel an den Powerbooster angeschlossen. Die Akkus
 
 <Admonition type="warning" title="Hinweis zur Verwendung der Akkus" className="text-left">
 	<p>
-	LiPo-Akkus können bei falscher Handhabung explodieren oder giftige Gase freisetzen. Vor dem Anschließen der Akkus an den Powerbooster sollte sichergestellt werden, dass kein Kurzschluss vorliegt und die Akkus in gutem Zustand sind.
+	LiPo-Akkus können bei falscher Handhabung explodieren oder giftige Gase freisetzen. Vor dem Anschließen der Akkus an den Powerbooster sollte sichergestellt werden, dass kein Kurzschluss vorliegt und die Akkus in gutem Zustand sind. 
 	Die Akkus sollten niemals mit spitzen Gegenständen perforiert werden oder ins Feuer geworden werden.
 	</p>
 </Admonition>
@@ -62,48 +61,77 @@ Der SolarCharger V1.0 sorgt durch integrierten Lade-Kreislauf dafür, dass die S
 	</p>
 </Admonition>
 
-## Programmierung
+## Programmierung (Arduino)
 
-<ProgrammingTabs
-  fileName="solar_set"
-  instructions={{
-    arduino: (
-      <>
-        <p>
-          Das Solar-Set kann in der senseBox Arduino IDE programmiert werden,
-          um Informationen über den Ladezustand der Akkus und die Leistung der
-          Solarzelle zu erhalten. Allerdings ist es nicht zwingend notwendig,
-          das Solar-Set zu programmieren, um es zu verwenden. Die senseBox ist
-          so vorkonfiguriert, dass sie automatisch den Strom vom Powerbooster
-          bezieht, sobald dieser angeschlossen ist. Sollten die Akkus leer
-          sein, wird die senseBox automatisch in den Energiesparmodus versetzt
-          und verbraucht so wenig Strom wie möglich. Während dieser Zeit
-          werden keine Messdaten erhoben. Sobald die Akkus wieder aufgeladen
-          sind, wird die senseBox automatisch wieder aktiviert.
-        </p>
-      </>
-    ),
-    blockly: (
-      <>
-        <p>
-          In Blockly können Informationen über die Solarzelle und die Akkus
-          über den Block <code>Solarladeregler</code> ausgelesen werden.
-          Dieser Block ist im Bereich "Erweitert" zu finden.
-        </p>
+Das Solar-Set kann in der senseBox Arduino IDE programmiert werden, um Informationen über den Ladezustand der Akkus und die Leistung der Solarzelle zu erhalten.
+Allerdings ist es nicht zwingend notwendig, das Solar-Set zu programmieren, um es zu verwenden. Die senseBox ist so vorkonfiguriert, dass sie automatisch den Strom vom Powerbooster bezieht, sobald dieser angeschlossen ist.
+Sollten die Akkus leer sein, wird die senseBox automatisch in den Energiesparmodus versetzt und verbraucht so wenig Strom wie möglich. Während dieser Zeit werden keine Messdaten erhoben.
+Sobald die Akkus wieder aufgeladen sind, wird die senseBox automatisch wieder aktiviert.
 
-        <img src="/img/blockly-bilder/solar/solarladeregler.svg" alt="" />
+```cpp
+#include <SolarChargerSB041.h>
+#include <senseBoxIO.h> // only needer fo senseBox MCU
 
-        <p>
-          Außerdem ist es mit dem Block{' '}
-          <code>Stromsparender Tiefschlaf und Neustart</code> möglich, den
-          stromsparenden Tiefschlafmodus der senseBox zu kontrollieren und
-          steuern.
-        </p>
+SolarChargerSB041 charger;
 
-        <img src="/img/blockly-bilder/solar/tiefschlaf.svg" alt="" />
-      </>
-    ),
-  }}
+void setup() {
+  charger.begin();
+  Serial.begin(9600);
+}
+
+void loop() {
+  charger.update();
+
+  Serial.print("Charger Connected: ");
+  Serial.println(charger.isChargerConnected() ? "true" : "false");
+  Serial.print("Solar Panel Voltage: ");
+  Serial.println(charger.getSolarPanelVoltage());
+  Serial.print("Battery Voltage: ");
+  Serial.println(charger.getBatteryVoltage());
+  Serial.print("Charging: ");
+  Serial.println(charger.isCharging() ? "true" : "false");
+  Serial.print("Fast Charging: ");
+  Serial.println(charger.isFastCharging() ? "true" : "false");
+  Serial.print("Battery Level: ");
+  Serial.println(charger.getBatteryLevel());
+  Serial.print("Good Input Voltage: ");
+  Serial.println(charger.isGoodInputVoltage() ? "true" : "false");
+  Serial.print("Battery Present: ");
+  Serial.println(charger.isBatteryPresent() ? "true" : "false");
+  Serial.print("Battery Temperature: ");
+  Serial.println(charger.getBatteryTemperature());
+  Serial.println();
+
+  delay(1000);
+}
+```
+
+## Programmierung (Blockly)
+In Blockly können Informationen über die Solarzelle und die Akkus über den Block `Solarladeregler` ausgelesen werden. Dieser Block ist im Bereich "Erweitert" zu finden.
+
+<BlocklyFrame
+  height={72}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_solar_charger_SB041">
+    <field name="MEASUREMENT">getSolarPanelVoltage</field>
+  </block>
+</xml>`}
+/>
+
+Außerdem ist es mit dem Block `Stromsparender Tiefschlaf und Neustart` möglich, den stromsparenden Tiefschlafmodus der senseBox zu kontrollieren und steuern.
+
+<BlocklyFrame
+  height={124}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_solar_deep_sleep_and_restart">
+    <field name="SLEEP_TIME">30</field>
+    <field name="TIME_SCALE">60000</field>
+    <field name="WAKE_SECONDS">30</field>
+    <field name="POWER_OFF_I2C">TRUE</field>
+    <field name="POWER_OFF_UART">TRUE</field>
+    <field name="POWER_OFF_XB">TRUE</field>
+  </block>
+</xml>`}
 />
 
 ## Weitere Informationen

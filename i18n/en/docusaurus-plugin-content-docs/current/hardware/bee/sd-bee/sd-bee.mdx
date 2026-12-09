@@ -13,7 +13,7 @@ image1: /images/2020-03-11-bee-sd/msd.png
 slug: /hardware/bee/sd-bee
 ---
 
-
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import ImageWithText  from "@site/src/components/ImageWithText/ImageWithText"
 import sdBee from '@site/static/img/hardware-bilder/bees/sd-bee/msd.png'
 
@@ -72,11 +72,44 @@ void loop()
 The `Create file on SD card` block can be used in the setup() to create a new file on the SD card. 
 The name of the file can be changed in the dropdown menu of the block.
 
-![](/img/en/blockly-bilder/sd-karte/blockly-sd-1.svg)
+<BlocklyFrame
+  height={149}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_sd_create_file">
+        <field name="extension">csv</field>
+        <value name="FILENAME">
+          <block type="text">
+            <field name="TEXT">Data</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 With the `Open file on SD card` block, the previously created file can be opened in the endless loop.
 
-![](/img/en/blockly-bilder/sd-karte/blockly-sd-2.svg)
+<BlocklyFrame
+  height={109}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_sd_open_file">
+    <field name="extension">csv</field>
+    <value name="FILENAME">
+      <block type="text">
+        <field name="TEXT">Data</field>
+      </block>
+    </value>
+    <statement name="SD">
+      <block type="sensebox_sd_write_file">
+        <field name="linebreak">TRUE</field>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 In the free block section of the `Open file on SD card` block, the `Write data to SD card` block can then be placed. 
 In this, the text or number to be written can be placed in the free block section. 
@@ -84,7 +117,50 @@ In addition, by checking the box at `Line break`, it can be determined whether a
 
 Additionally, we get the block for an interval from the `Time` category and the desired sensor from the `Sensors` category.
 
-![](/img/en/blockly-bilder/sd-karte/blockly-sd-3.svg)
+<BlocklyFrame
+  height={279}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_sd_create_file">
+        <field name="extension">csv</field>
+        <value name="FILENAME">
+          <block type="text">
+            <field name="TEXT">Data</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_interval_timer">
+        <field name="name">Interval</field>
+        <field name="interval">60000</field>
+        <statement name="DO">
+          <block type="sensebox_sd_open_file">
+            <field name="extension">csv</field>
+            <value name="FILENAME">
+              <block type="text">
+                <field name="TEXT">Data</field>
+              </block>
+            </value>
+            <statement name="SD">
+              <block type="sensebox_sd_write_file">
+                <field name="linebreak">TRUE</field>
+                <value name="DATA">
+                  <block type="sensebox_sensor_temp_hum">
+                    <field name="NAME">Temperature</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 
 
