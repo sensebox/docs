@@ -1,0 +1,71 @@
+---
+title: Beispiel BlocklyFrame
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
+# Beispiel: Blöcke einbetten mit `BlocklyFrame`
+
+Statt Screenshots von Blöcken kann die Dokumentation die Blöcke direkt aus senseBox Blockly anzeigen. Die Blöcke werden in der Sprache der Seite dargestellt und sehen immer so aus wie in der aktuellen Blockly-Version.
+
+## Einzelner Block
+
+<BlocklyFrame
+  height={70}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_sensor_temp_hum"></block>
+</xml>`}
+/>
+
+## Programm mit „In Blockly öffnen“
+
+Mit `openInBlockly` erscheint unter den Blöcken ein Button, der das Beispiel in Blockly in einem neuen Tab öffnet.
+
+<BlocklyFrame
+  height={420}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_display_beginDisplay"></block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_display_show">
+        <statement name="SHOW">
+          <block type="sensebox_display_printDisplay">
+            <field name="COLOR">WHITE,BLACK</field>
+            <field name="SIZE">1</field>
+            <field name="X">0</field>
+            <field name="Y">0</field>
+            <value name="printDisplay">
+              <block type="sensebox_sensor_temp_hum"></block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="sensebox_display_clearDisplay"></block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
+
+## Verwendung
+
+```mdx
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
+<BlocklyFrame height={70} xml={`<xml board="MCU-S2">…</xml>`} />
+```
+
+| Prop            | Standard                          | Beschreibung                                                   |
+| --------------- | --------------------------------- | -------------------------------------------------------------- |
+| `xml`           | –                                 | Blockly-XML des Beispiels                                      |
+| `lang`          | Sprache der Seite                 | Sprache der Blöcke: `de` oder `en`                             |
+| `board`         | `board`-Attribut im XML           | Ersatz-Board: `MCU-S2`, `MCU-EYE`, `MCU`, `MCU:MINI`           |
+| `openInBlockly` | `false`                           | Button „In Blockly öffnen“ unter den Blöcken                   |
+| `height`        | `600`                             | Höhe des iframes; die Blöcke werden nur verkleinert, nie vergrößert |
+
+Das XML eines einzelnen Blocks bekommst du in Blockly mit `?docMode=true` in der URL: Rechtsklick auf den Block → **XML für die Doku kopieren**.

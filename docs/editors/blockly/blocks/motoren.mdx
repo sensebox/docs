@@ -1,0 +1,38 @@
+---
+sidebar_position: 13
+title: Motoren
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as motors from '@site/src/components/BlocklyFrame/examples/motoren'
+
+# Motoren
+
+Mit den Blöcken der Kategorie **Motoren** steuerst du einen Servomotor. Ein Servo dreht sich auf einen genauen Winkel zwischen 0 und 180 Grad, zum Beispiel für einen Zeiger, eine Schranke oder eine Klappe. Die Blöcke findest du im Werkzeugkasten unter **Erweitert → Motoren**.
+
+## Servomotor anschließen
+
+Ein Servomotor hat drei Kabel:
+
+- **orange** (Signal): an einen digitalen Pin, zum Beispiel `IO2`
+- **rot** (Plus): an `5V`
+- **braun oder schwarz** (Minus): an `GND`
+
+## Initialisiere Servomotor
+
+Der Block `Initialisiere Servomotor` meldet den Servo an dem gewählten Pin an. Er gehört ins `Setup()`.
+
+<BlocklyFrame height={90} xml={motors.begin} />
+
+## Bewege Servomotor
+
+Der Block `Bewege Servomotor` dreht den Servo an dem gewählten Pin auf den Winkel unter **Winkel in Grad**. Erlaubt sind Werte zwischen `0` und `180`.
+
+<BlocklyFrame height={120} xml={motors.moveServo} />
+
+## Beispiel: Servo hin und her bewegen
+
+Der Servo an `IO2` dreht sich abwechselnd auf 0 und auf 180 Grad und wartet dazwischen jeweils eine Sekunde.
+
+<BlocklyFrame height={380} openInBlockly xml={motors.example} />

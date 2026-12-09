@@ -2,6 +2,8 @@
 title: WiFi
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 ## General
 
 In Blockly, you have various options for implementing projects that work with the internet. For all of them, you must first connect your senseBox to the internet.
@@ -10,9 +12,28 @@ In Blockly, you have various options for implementing projects that work with th
 
 With the `Connect to WiFi` block, you can connect your senseBox to a WiFi network in the Setup(). Enter the network name under SSID and the WiFi password under Password.
 
-![Image Description](/img/en/blockly-bilder/web-wifi/blockly-Web-Wifi-1.svg)
+<BlocklyFrame
+  height={191}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_wifi">
+        <field name="SSID">SSID</field>
+        <field name="Password">Password</field>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 With the `Initialize WiFi Access Point` block, your senseBox can create a WiFi network that you can join with other devices. In the SSID text field, you can set the name of your network.
 
-![Image Description](/img/en/blockly-bilder/web-wifi/blockly-Web-Wifi-2.svg)
+<BlocklyFrame
+  height={76}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_startap">
+    <field name="SSID">SSID</field>
+  </block>
+</xml>`}
+/>
 

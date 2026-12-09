@@ -1,0 +1,74 @@
+---
+sidebar_position: 12
+title: Input/Output
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as io from '@site/src/components/BlocklyFrame/examples/eingang-ausgang'
+
+# Input/Output
+
+With the blocks in the **Input/Output** category you control the pins of the senseBox directly. This lets you connect your own components such as LEDs, buttons or potentiometers that have no block of their own. You find the blocks in the toolbox under **Advanced → Input/Output**. On the senseBox MCU S2, pins `IO2` to `IO7` are available at ports A, B and C.
+
+## Digital pins
+
+A digital pin has only two states: `HIGH` (on, 3.3 V) and `LOW` (off, 0 V).
+
+### Set digital pin
+
+The `set digital pin# … to` block switches a pin on or off, for example for an LED.
+
+<BlocklyFrame height={70} xml={io.digitalWrite} />
+
+### Read digital pin
+
+The `read digital pin#` block returns whether there is voltage at a pin (`HIGH`) or not (`LOW`), for example whether a button is pressed.
+
+<BlocklyFrame height={60} xml={io.digitalRead} />
+
+### HIGH and LOW
+
+The `HIGH`/`LOW` block provides the state you attach to the other blocks.
+
+<BlocklyFrame height={50} xml={io.highLowBlock} />
+
+## Built-in LED
+
+The `set built-in LED … to` block switches one of the two LEDs on the board on or off, without connecting anything.
+
+<BlocklyFrame height={70} xml={io.builtinLed} />
+
+## Analog pins
+
+Analog pins do not only work with on and off, but with values in between.
+
+### Set analog pin
+
+The `set analog pin# … to` block outputs a value between `0` and `255`. This lets you dim an LED, for example.
+
+<BlocklyFrame height={70} xml={io.analogWrite} />
+
+### Read analog pin
+
+The `read analog pin#` block measures the voltage at a pin and returns it as a number, for example the position of a potentiometer.
+
+<BlocklyFrame height={60} xml={io.analogRead} />
+
+### Read analog value in millivolts
+
+The `Read analog value in millivolts on` block returns the measured voltage at a port directly in millivolts.
+
+<BlocklyFrame height={60} xml={io.analogReadMillivolt} />
+
+## Measure a pulse
+
+The `measure … pulse on pin #` block measures how long a signal at a pin is `HIGH` or `LOW`. You need this for ultrasonic distance sensors, for example. A variant with a timeout stops the measurement after a set time in microseconds.
+
+<BlocklyFrame height={60} xml={io.pulseIn} />
+
+## Example: switching an LED with a button
+
+A button is connected to `IO2`. While it is pressed, the built-in LED lights up.
+
+<BlocklyFrame height={200} openInBlockly xml={io.example} />

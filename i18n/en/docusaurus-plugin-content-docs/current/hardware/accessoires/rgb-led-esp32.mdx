@@ -2,6 +2,7 @@
 title: RGB-LED
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import rgbLed from '@site/static/img/hardware-bilder/rgb-esp32/rgb-led-esp32s2.png'
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
 import AlertBox from '@site/src/components/AlertBox/AlertBox'
@@ -42,9 +43,45 @@ void loop() {
 
 ## Programming (Blockly)
 
-In Blockly, the sensor can be read using the following block:
+In Blockly, the RGB LED is initialised in `Setup()` with the block `Initialise RGB LED` on the port `on Board`. Use the block `Set RGB-LED` to set its colour:
 
-![](/img/en/blockly-bilder/rgb-led-esp-32/esp_32.svg)
+<BlocklyFrame
+  height={301}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_ws2818_led_init">
+        <field name="Port">1</field>
+        <value name="BRIGHTNESS">
+          <block type="math_number">
+            <field name="NUM">30</field>
+          </block>
+        </value>
+        <value name="NUMBER">
+          <block type="math_number">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_ws2818_led">
+        <field name="Port">1</field>
+        <value name="POSITION">
+          <block type="math_number">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <value name="COLOR">
+          <block type="colour_picker">
+            <field name="COLOUR">#00ff00</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 ## Projects
 

@@ -6,6 +6,8 @@ categories: hardware
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 import wifiModul from '@site/static/img/mcus2/wifi-modul-s2.png'
 import AlertBox from '@site/src/components/AlertBox/AlertBox'
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
@@ -79,9 +81,18 @@ In Blockly hast du verschiedene Möglichkeiten, Projekte umzusetzen, die mit dem
           Netzwerkname und unter Passwort das WLAN-Zugangspasswort eingegeben werden.
         </p>
 
-        <img
-          src="/img/blockly-bilder/web-wifi/blockly-Web-Wifi-1.svg"
-          alt="Blockly Block zum Verbinden mit einem WLAN-Netzwerk"
+        <BlocklyFrame
+          height={191}
+          xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+          <block type="arduino_functions">
+            <statement name="SETUP_FUNC">
+              <block type="sensebox_wifi">
+                <field name="SSID">SSID</field>
+                <field name="Password">Password</field>
+              </block>
+            </statement>
+          </block>
+        </xml>`}
         />
 
         <p>
@@ -90,9 +101,13 @@ In Blockly hast du verschiedene Möglichkeiten, Projekte umzusetzen, die mit dem
           Im Textfeld SSID kannst du den Namen deines Netzwerks festlegen.
         </p>
 
-        <img
-          src="/img/blockly-bilder/web-wifi/blockly-Web-Wifi-2.svg"
-          alt="Blockly Block zum Erstellen eines WLAN Access Points"
+        <BlocklyFrame
+          height={76}
+          xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+          <block type="sensebox_startap">
+            <field name="SSID">SSID</field>
+          </block>
+        </xml>`}
         />
       </>
     )

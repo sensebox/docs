@@ -127,10 +127,7 @@ const ThumbNailPreviewList = [
         Die frei verfügbare grafische Oberfläche zum Programmieren der senseBox
       </Translate>
     ),
-    onClick: () => {
-      useBoardStore.setState({ board: 'Blockly' })
-    },
-    to: '/docs/category/blockly-2',
+    to: '/docs/category/blockly-overview?board=blockly',
   },
   {
     title: translateTitle('Hardware Glossar'),
@@ -141,14 +138,11 @@ const ThumbNailPreviewList = [
         und weiteren Bauteilen
       </Translate>
     ),
-    onClick: () => {
-      useBoardStore.setState({ board: 'Glossar' })
-    },
-    to: '/docs/category/glossar',
+    to: '/docs/category/glossar?board=glossar',
   },
 ]
 
-function ThumbailPreview({ Image, title, description, onClick, to }) {
+function ThumbailPreview({ Image, title, description, to }) {
   return (
     <Link
       className="mx-auto w-full overflow-hidden rounded-lg bg-gradient-to-r from-green-3 to-green text-white  transition duration-300 hover:-translate-y-1 hover:text-white hover:no-underline  hover:shadow-[rgba(0,0,15,0.5)_-7px_7px_0px_0px] hover:shadow-yellow lg:w-[25%]"

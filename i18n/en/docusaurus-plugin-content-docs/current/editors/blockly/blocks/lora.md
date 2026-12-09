@@ -4,19 +4,48 @@ title: LoRa
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 
 # LoRa
 
 
 ## Activation
 
-![](/img/blockly-bilder/lora/blockly-lora-1.svg)
+<BlocklyFrame
+  height={314}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_initialize_otaa" x="0" y="0">
+    <field name="DEVICEID">DEVICE ID</field>
+    <field name="APPID">APP ID</field>
+    <field name="APPKEY">APP KEY</field>
+    <field name="INTERVAL">5</field>
+  </block>
+  <block type="sensebox_lora_initialize_abp" x="0" y="160">
+    <field name="NWSKEY">NWSKEY</field>
+    <field name="APPSKEY">APPSKEY</field>
+    <field name="DEVADDR">DEVADDR</field>
+    <field name="INTERVAL">5</field>
+  </block>
+</xml>`}
+/>
 
 Use these blocks to initialize the Lora-Bee and connect to [The Things Network](https://www.thethingsnetwork.org/). Depending on the activation method you use (OTAA or ABP), you need to enter the corresponding IDs in the block. Additionally, the transmission interval can be set in minutes.
 
 ## LoRa Message
 
-![](/img/blockly-bilder/lora/blockly-lora-2.svg)
+<BlocklyFrame
+  height={84}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_message_send">
+    <statement name="DO">
+      <block type="sensebox_send_lora_sensor_value">
+        <field name="MESSAGE_BYTES">2</field>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 Use these blocks to send a message over the LoRa network. No specific format is used for the message (often called payload). The data is encoded as bytes, allowing for quick and efficient transmission over the LoRa network. The data must then be converted back into a readable format using a special decoder in the TTN Console.
 
@@ -49,13 +78,101 @@ Imagine we measure 85.42%. A simple approach would be to take the measurement an
 __Blockly__:
 On the Arduino side, the [lora-serialization](https://github.com/thesolarnomad/lora-serialization) library is used. The documentation shows a [function](https://github.com/thesolarnomad/lora-serialization#unsigned-16bit-integer-2-bytes) to send a value with 16 bits. This function can be used to send the values for humidity. The value for humidity ranges between 0 and 100%, so the following blocks can be used to send it:
 
-![](/img/blockly-bilder/lora/blockly-lora-humidity.svg)
+<BlocklyFrame
+  height={319}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_lora_initialize_otaa">
+        <field name="DEVICEID">DEVICE ID</field>
+        <field name="APPID">APP ID</field>
+        <field name="APPKEY">APP KEY</field>
+        <field name="INTERVAL">5</field>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_lora_message_send">
+        <statement name="DO">
+          <block type="sensebox_send_lora_sensor_value">
+            <field name="MESSAGE_BYTES">2</field>
+            <value name="Value">
+              <block type="math_arithmetic">
+                <field name="OP">MULTIPLY</field>
+                <value name="A">
+                  <block type="sensebox_sensor_temp_hum">
+                    <field name="NAME">Humidity</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number">
+                    <field name="NUM">100</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 The measured value is multiplied by 100 to retain the two decimal places.
 
 Since the value for the temperature can also fall into the negative range, the value must first be converted to a positive value and then multiplied by a factor to retain the decimal places.
 
-![](/img/blockly-bilder/lora/blockly-lora-temperatur.svg)
+<BlocklyFrame
+  height={329}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_lora_initialize_otaa">
+        <field name="DEVICEID">DEVICE ID</field>
+        <field name="APPID">APP ID</field>
+        <field name="APPKEY">APP KEY</field>
+        <field name="INTERVAL">5</field>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_lora_message_send">
+        <statement name="DO">
+          <block type="sensebox_send_lora_sensor_value">
+            <field name="MESSAGE_BYTES">2</field>
+            <value name="Value">
+              <block type="math_arithmetic">
+                <field name="OP">MULTIPLY</field>
+                <value name="A">
+                  <block type="math_arithmetic">
+                    <field name="OP">ADD</field>
+                    <value name="A">
+                      <block type="sensebox_sensor_temp_hum">
+                        <field name="NAME">Temperature</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number">
+                        <field name="NUM">18</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number">
+                    <field name="NUM">771</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 In this example, a temperature sensor is used that has measured values from -18 degrees Celsius and outputs the temperature with an accuracy of 0.0013 degrees Celsius.
 
@@ -117,7 +234,36 @@ Some important points to note:
 
 → When sending values larger than 3 bytes, it is a bit different. Values for illuminance can be larger than a 2-byte integer at maximum. Therefore, 3 bytes are needed. You can send it as follows:
 
-![](/img/blockly-bilder/lora/blockly-lora-illuminance.svg)
+<BlocklyFrame
+  height={309}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_lora_initialize_otaa">
+        <field name="DEVICEID">DEVICE ID</field>
+        <field name="APPID">APP ID</field>
+        <field name="APPKEY">APP KEY</field>
+        <field name="INTERVAL">5</field>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_lora_message_send">
+        <statement name="DO">
+          <block type="sensebox_send_lora_sensor_value">
+            <field name="MESSAGE_BYTES">3</field>
+            <value name="Value">
+              <block type="sensebox_sensor_uv_light">
+                <field name="NAME">Illuminance</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 
 and decode as follows:
@@ -128,21 +274,69 @@ i = i + 3 // increment counter afterwards
 
 
 ## Cayenne LPP
-![](/img/blockly-bilder/lora/blockly-lora-5.svg)
 
-![](/img/blockly-bilder/lora/blockly-lora-6.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_temperature">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
-![](/img/blockly-bilder/lora/blockly-lora-7.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_humidity">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
-![](/img/blockly-bilder/lora/blockly-lora-8.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_pressure">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
-![](/img/blockly-bilder/lora/blockly-lora-9.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_luminosity">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
-![](/img/blockly-bilder/lora/blockly-lora-10.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_sensor">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
-![](/img/blockly-bilder/lora/blockly-lora-11.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_accelerometer">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
-![](/img/blockly-bilder/lora/blockly-lora-12.svg)
+<BlocklyFrame
+  height={60}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_lora_cayenne_gps">
+    <field name="CHANNEL">1</field>
+  </block>
+</xml>`}
+/>
 
 The [Cayenne Low Power Payload Format](https://community.mydevices.com/t/cayenne-lpp-2-0/7510) offers an easy way to send data over the LoRaWAN network. The data can be directly decoded back into a readable format using an existing decoder. Different blocks are available for different measurements to ensure that all decimal places are transmitted correctly.
 

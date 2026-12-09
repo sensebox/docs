@@ -1,0 +1,43 @@
+---
+sidebar_position: 14
+title: Custom functions
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as functions from '@site/src/components/BlocklyFrame/examples/eigene-funktionen'
+
+# Custom functions
+
+With **custom functions** you group several blocks under one name. Instead of building the same blocks several times, you simply call the function in several places. This makes programs shorter and easier to read.
+
+> The labels of these blocks are currently only available in German in Blockly.
+
+## Define a function
+
+The `Funktion definieren` (define function) block creates a new function. It stands on its own on the workspace, not inside `Setup()` or the loop.
+
+- **Funktion:** the name you use to call the function later
+- **Rückgabe** (return): whether the function returns a value, for example a whole number (`int`), a decimal number (`float`), a text (`String`) or true/false (`boolean`). With `keine (void)` it only runs blocks.
+- **Parameter 1 to 3:** values you pass to the function when calling it. Leave name and type (`--`) empty if you need no parameters.
+- **Code:** the blocks the function runs
+
+<BlocklyFrame height={230} xml={functions.define} />
+
+## Call a function
+
+The `Rufe Funktion auf` (call function) block runs the function with the name entered. If the function has parameters, matching inputs appear on the block.
+
+<BlocklyFrame height={60} xml={functions.call} />
+
+## Function value
+
+The `Funktionswert` (function value) block calls a function with a return value and provides the result. You can attach it wherever a value is expected, for example in a condition.
+
+<BlocklyFrame height={60} xml={functions.callExpression} />
+
+## Example: blinking as a function
+
+The function `blinken` switches the built-in LED on and off for half a second. The loop calls it again and again.
+
+<BlocklyFrame height={380} openInBlockly xml={functions.example} />
