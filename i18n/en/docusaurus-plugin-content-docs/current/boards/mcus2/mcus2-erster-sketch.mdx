@@ -4,6 +4,8 @@ title: Your first sketch
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 ## First steps
 
 Blockly is the graphical programming interface for the senseBox developed by the senseBox team. It's based on the [Blockly Framework](https://developers.google.com/blockly) from Google 
@@ -49,7 +51,12 @@ Blocks that are inside the `Arduino loop forever` function are executed continuo
 The microcontroller always executes all blocks from top to bottom.
 In the `Arduino loop forever` function, for example, the sensors are read or the measured values are saved on an SD card or transmitted to the Internet.
 
-![](/img/en/blockly-bilder/erster-sketch/blockly-es-1.svg)
+<BlocklyFrame
+  height={133}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0"></block>
+</xml>`}
+/>
 
 ### Step 2: Turn on the built-in LED
 
@@ -58,17 +65,110 @@ The PIN is already selected as `onBoard`. You can leave the values for brightnes
 To turn on the built-in LED, you must drag the `LED on digital` block into the `Arduino loop forever` function. 
 Then select `BUILTIN_1` under PIN and `On` under Status.
 
-![](/img/en/blockly-bilder/erster-sketch/rgb-led-block-1.svg)
+<BlocklyFrame
+  height={217}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_ws2818_led_init">
+        <value name="BRIGHTNESS">
+          <block type="math_number">
+            <field name="NUM">30</field>
+          </block>
+        </value>
+        <value name="NUMBER">
+          <block type="math_number">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 After that, you can use the `Set RGB LED` block in the `Arduino loop forever` function to make the LED light up in a color of your choice.
 
-![](/img/en/blockly-bilder/erster-sketch/rgb-led-block-2.svg)
+<BlocklyFrame
+  height={301}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_ws2818_led_init">
+        <value name="BRIGHTNESS">
+          <block type="math_number">
+            <field name="NUM">30</field>
+          </block>
+        </value>
+        <value name="NUMBER">
+          <block type="math_number">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_ws2818_led">
+        <value name="POSITION">
+          <block type="math_number">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <value name="COLOR">
+          <block type="colour_picker">
+            <field name="COLOUR">#ff0000</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 ### Step 3: Let the built-in LED blink
 To make the built-in LED blink in a random color, you can use the `Interval` block in the `Time` category. 
 Drag this block into the `Arduino loop forever` and set the time to `500ms`.
 
-![](/img/en/blockly-bilder/erster-sketch/rgb-led-block-3.svg)
+<BlocklyFrame
+  height={340}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_ws2818_led_init">
+        <value name="BRIGHTNESS">
+          <block type="math_number">
+            <field name="NUM">30</field>
+          </block>
+        </value>
+        <value name="NUMBER">
+          <block type="math_number">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_interval_timer">
+        <field name="name">Interval</field>
+        <field name="interval">500</field>
+        <statement name="DO">
+          <block type="sensebox_ws2818_led">
+            <value name="POSITION">
+              <block type="math_number">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <value name="COLOR">
+              <block type="colour_random"></block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 ## Compile and download
 After your program is finished, click the orange "Compile" button and a .BIN file will be offered for download.

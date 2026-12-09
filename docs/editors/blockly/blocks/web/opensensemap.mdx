@@ -4,6 +4,8 @@ title: openSenseMap
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 # Web - openSenseMap
 
 ## openSenseMap
@@ -12,7 +14,22 @@ Die [openSenseMap](https://www.opensensemap.org) ist ein freies Datenportal für
 
 Um Messwerte an die openSenseMap senden zu können, musst du deine Box zuerst mit ihr verbinden. Nutze dazu den `Verbinde mit openSenseMap`-Block.
 
-![](/img/blockly-bilder/web-opensensemap/blockly-Web-oSeM-1.svg)
+<BlocklyFrame
+  height={315}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions">
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_interval_timer">
+        <field name="name">Interval1</field>
+        <field name="interval">10000</field>
+        <statement name="DO">
+          <block type="sensebox_osem_connection"></block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 
 Im Dropdown-Menü des Blocks wählst du aus, ob es sich bei deiner senseBox um eine stationäre oder eine mobile Station handelt und im Textfeld "senseBox ID" die nach der Registrierung angezeigte senseBox-ID eintragen.
@@ -21,7 +38,12 @@ Zuerst kannst du auswählen, ob die senseBox mit "SSL" eine sichere Verbindung h
 
 Im freien Blockabschnitt `Sensoren` müssen dann die angeschlossenen Sensoren mithilfe des `Sende Messwert an die openSenseMap`-Blocks angeknüpft werden.
 
-![](/img/blockly-bilder/web-opensensemap/blockly-Web-oSeM-2.svg)
+<BlocklyFrame
+  height={77}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_send_to_osem"></block>
+</xml>`}
+/>
 
 In diesem Block wird unter "Sensor ID" die ebenfalls nach der Registrierung angezeigte Sensor-ID angefügt und an den freien Bockabschnitt der jeweilige Sensor.
 :::warning Achtung

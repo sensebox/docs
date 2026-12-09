@@ -6,6 +6,8 @@ categories: hardware
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 import wifiModul from '@site/static/img/eye/Wifi.png'
 import AlertBox from '@site/src/components/AlertBox/AlertBox'
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
@@ -58,9 +60,28 @@ void loop(){
 
 Mit dem `Verbinde mit WLAN`-Block kannst du deine senseBox im Setup() mit einem WLAN-Netzwerk verbinden. Unter SSID muss der Netzwerkname und unter Passwort das WLAN-Zugangspasswort eingegeben werden.
 
-![](/img/blockly-bilder/web-wifi/blockly-Web-Wifi-1.svg)
+<BlocklyFrame
+  height={191}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-EYE">
+  <block type="arduino_functions">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_esp32s2_wifi">
+        <field name="SSID">SSID</field>
+        <field name="Password">Password</field>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 Mit dem `Initialisiere WLAN Access Point`-Block kann deine senseBox ein WLAN-Netzwerk erstellen, in das du mit anderen Geräten beitreten kannst. Im Textfeld SSID kannst du den Namen deines Netzwerks festlegen.
 
-![](/img/blockly-bilder/web-wifi/blockly-Web-Wifi-2.svg)
+<BlocklyFrame
+  height={76}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-EYE">
+  <block type="sensebox_esp32s2_startap">
+    <field name="SSID">SSID</field>
+  </block>
+</xml>`}
+/>
 

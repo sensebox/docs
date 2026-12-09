@@ -6,6 +6,7 @@ categories: hardware
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import AlertBox from '@site/src/components/AlertBox/AlertBox'
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
 import sdModul from '@site/static/img/eye/SD.png'
@@ -73,16 +74,92 @@ void loop() {
 
 Mit dem `Erstelle Datei auf SD-Karte`-Block kann im Setup() eine neue Datei auf der SD-Karte erstellt werden. Im Dropdown-Menü des Blocks kann der Name der Datei geändert werden.
 
-![](/img/blockly-bilder/sd-karte/blockly-sd-1.svg)
+<BlocklyFrame
+  height={149}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-EYE">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_sd_create_file">
+        <field name="extension">csv</field>
+        <value name="FILENAME">
+          <block type="text">
+            <field name="TEXT">Data</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 Mit dem `Öffne Datei auf SD-Karte`-Block kann anschließend in der Endlosschleife die zuvor erstellte Datei geöffnet werden.
 
-![](/img/blockly-bilder/sd-karte/blockly-sd-2.svg)
+<BlocklyFrame
+  height={109}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-EYE">
+  <block type="sensebox_sd_open_file">
+    <field name="extension">csv</field>
+    <value name="FILENAME">
+      <block type="text">
+        <field name="TEXT">Data</field>
+      </block>
+    </value>
+    <statement name="SD">
+      <block type="sensebox_sd_write_file">
+        <field name="linebreak">TRUE</field>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 Im freien Blockabschnitt des `Öffne Datei auf SD-Karte`-Blocks kann dann der `Schreibe Daten auf SD-Karte`-Block platziert werden. In diesem kann im freien Blockabschnitt wiederum der zu schreibende Text oder die zu schreibende Zahl platziert werden. Zusätzlich kann durch setzen des Häkchens bei `Zeilenumbruch` festgelegt werden, ob nach jedem Messwert ein Zeilenumbruch eingefügt werden soll oder nicht.
 
 Zusätzlich holen wir aus der Kategorie `Zeit` den Block für ein Interval und aus der Kategorie `Sensoren` den gewünschten Sensor. Danach fügen wir alles zusammen und erhalten folgenden Sketch.
 
-![](/img/blockly-bilder/sd-karte/blockly-sd-3.svg)
+<BlocklyFrame
+  height={279}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-EYE">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_sd_create_file">
+        <field name="extension">csv</field>
+        <value name="FILENAME">
+          <block type="text">
+            <field name="TEXT">Data</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_interval_timer">
+        <field name="name">Interval</field>
+        <field name="interval">60000</field>
+        <statement name="DO">
+          <block type="sensebox_sd_open_file">
+            <field name="extension">csv</field>
+            <value name="FILENAME">
+              <block type="text">
+                <field name="TEXT">Data</field>
+              </block>
+            </value>
+            <statement name="SD">
+              <block type="sensebox_sd_write_file">
+                <field name="linebreak">TRUE</field>
+                <value name="DATA">
+                  <block type="sensebox_sensor_temp_hum">
+                    <field name="NAME">Temperature</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 > - [Blockly.senseBox.de](https://blockly.sensebox.de/)

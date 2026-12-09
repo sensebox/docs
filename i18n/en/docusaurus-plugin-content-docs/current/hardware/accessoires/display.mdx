@@ -5,6 +5,7 @@ hide_title: false
 description: senseBox OLED Display
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
 import display from '@site/static/img/hardware-bilder/oled/display.png'
 import TutorialPorts_en from '@site/src/components/TutorialPorts/TutorialPorts_en'
@@ -74,13 +75,39 @@ Then, in the `Arduino loop forever`, the `Print on Display` loop and the `Clear 
 In the free section of the `Print on Display` block, it can then be specified what exactly should be displayed. 
 The `Clear Display` block must be added so that different information is not written on top of each other.
 
-![Text/Zahl anzeigen](/img/en/blockly-bilder/display/blockly-display-1.svg)
+<BlocklyFrame
+  height={204}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_display_beginDisplay"></block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_display_show">
+        <next>
+          <block type="sensebox_display_clearDisplay"></block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 ### Display Text/Number
 
 To display text or a number, drag the `Display Text/Number` block into the free section of the `Print on Display` block.
 
-![Text/Zahl anzeigen](/img/en/blockly-bilder/display/blockly-display-2.svg)
+<BlocklyFrame
+  height={181}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_display_printDisplay">
+    <field name="COLOR">WHITE,BLACK</field>
+    <field name="SIZE">1</field>
+    <field name="X">0</field>
+    <field name="Y">0</field>
+  </block>
+</xml>`}
+/>
 
 The `Write Text/Number` block has five settings:
 
@@ -90,7 +117,45 @@ The `Write Text/Number` block has five settings:
 - **y-coordinate:** Here you set the y-coordinate (see figure above) where you want to start writing.
 - **Value:** The respective text, number, or measured value can be attached to this free block section.
 
-![Text/Zahl anzeigen](/img/en/blockly-bilder/display/blockly-display-3.svg)
+<BlocklyFrame
+  height={407}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_display_printDisplay" x="0" y="0">
+    <field name="COLOR">WHITE,BLACK</field>
+    <field name="SIZE">1</field>
+    <field name="X">0</field>
+    <field name="Y">0</field>
+    <value name="printDisplay">
+      <block type="text">
+        <field name="TEXT">Hello World!</field>
+      </block>
+    </value>
+  </block>
+  <block type="sensebox_display_printDisplay" x="360" y="0">
+    <field name="COLOR">WHITE,BLACK</field>
+    <field name="SIZE">1</field>
+    <field name="X">0</field>
+    <field name="Y">0</field>
+    <value name="printDisplay">
+      <block type="math_number">
+        <field name="NUM">999</field>
+      </block>
+    </value>
+  </block>
+  <block type="sensebox_display_printDisplay" x="0" y="200">
+    <field name="COLOR">WHITE,BLACK</field>
+    <field name="SIZE">1</field>
+    <field name="X">0</field>
+    <field name="Y">0</field>
+    <value name="printDisplay">
+      <block type="sensebox_sensor_temp_hum">
+        <field name="NAME">Temperature</field>
+      </block>
+    </value>
+  </block>
+</xml>`}
+/>
+
 {useBoardStore((state) => (state.board === 'MCU-S2' || state.board === ':edu S2') && (
 <>
 <h2>Programming (CircuitPython)</h2>

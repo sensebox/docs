@@ -5,6 +5,7 @@ hide_title: false
 description: senseBox Solarmodul Erweiterung
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import Admonition from "@theme/Admonition";
 import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
 import solar from '@site/static/img/hardware-bilder/solar/solar.png'
@@ -108,11 +109,30 @@ void loop() {
 ## Programmierung (Blockly)
 In Blockly können Informationen über die Solarzelle und die Akkus über den Block `Solarladeregler` ausgelesen werden. Dieser Block ist im Bereich "Erweitert" zu finden.
 
-![](/img/blockly-bilder/solar/solarladeregler.svg)
+<BlocklyFrame
+  height={72}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_solar_charger_SB041">
+    <field name="MEASUREMENT">getSolarPanelVoltage</field>
+  </block>
+</xml>`}
+/>
 
 Außerdem ist es mit dem Block `Stromsparender Tiefschlaf und Neustart` möglich, den stromsparenden Tiefschlafmodus der senseBox zu kontrollieren und steuern.
 
-![](/img/blockly-bilder/solar/tiefschlaf.svg)
+<BlocklyFrame
+  height={124}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_solar_deep_sleep_and_restart">
+    <field name="SLEEP_TIME">30</field>
+    <field name="TIME_SCALE">60000</field>
+    <field name="WAKE_SECONDS">30</field>
+    <field name="POWER_OFF_I2C">TRUE</field>
+    <field name="POWER_OFF_UART">TRUE</field>
+    <field name="POWER_OFF_XB">TRUE</field>
+  </block>
+</xml>`}
+/>
 
 ## Weitere Informationen
 > - [Shop](https://sensebox.kaufen/product/solar-set)
