@@ -1,22 +1,12 @@
 /*
  * Blockly overview page. Structure, colours and type come from the shared
  * components and Tailwind classes of the board overview pages; this module
- * only holds the Blockly-shaped category chips, the step counters and grids
+ * only holds the Blockly-shaped category chips, and the grids
  * that depend on the width of the doc column (container queries).
  */
 
 .root {
   container-type: inline-size;
-}
-
-/* All screenshots use 16:10 */
-.shot {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: #eef4ed;
 }
 
 /* Category chips shaped like Blockly blocks, notch on top */
@@ -65,44 +55,6 @@
   .chipLink:hover {
     transform: translateY(-3px);
   }
-}
-
-/* Workflow */
-.steps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.step {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  overflow: hidden;
-}
-
-.stepTitle {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.stepTitle::before {
-  counter-increment: step;
-  content: counter(step);
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #669933;
-  color: #fff;
-  font-size: 15px;
 }
 
 /* Features: even grid of small cards, click opens the full screenshot */
@@ -161,24 +113,6 @@
   transform: none;
 }
 
-/* Boards */
-.tableWrap {
-  overflow-x: auto;
-}
-
-/* Infima makes tables display:block; stretch this one to full width */
-.root .table {
-  display: table;
-  width: 100%;
-  margin: 0;
-}
-
-.root .table th,
-.root .table td {
-  vertical-align: top;
-  text-align: left;
-}
-
 /* Call to action */
 .close {
   display: grid;
@@ -196,9 +130,6 @@
 
 @container (min-width: 700px) {
   .features {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .close {

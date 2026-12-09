@@ -54,21 +54,10 @@ const hsvToHex = (h, s = 0.45, v = 0.65) => {
   )
 }
 
-const BOARDS = [
-  { name: 'senseBox MCU S2', chip: 'ESP32-S2', active: true },
-  { name: 'senseBox MCU Eye', chip: 'ESP32-S3', active: true, note: true },
-  { name: 'senseBox MCU', chip: 'SAMD21', active: false },
-  { name: 'senseBox Mini', chip: 'SAMD21', active: false },
-]
-
 // Classes as on the board overview pages
 const h3 = 'text-xl font-bold mb-4 text-black dark:text-gray-100'
 const h4 = 'text-lg font-bold m-0 text-black dark:text-gray-100'
 const text = 'text-gray-700 dark:text-gray-200'
-
-function PlaceholderNote({ note }) {
-  return note ? <p className={clsx(text, 'mb-0 mt-6 text-sm italic')}>{note}</p> : null
-}
 
 function Categories({ t }) {
   return (
@@ -163,83 +152,6 @@ function Features({ t, img }) {
   )
 }
 
-function Steps({ t, img, note }) {
-  return (
-    <div>
-      <h3 className={h3}>{t.title}</h3>
-      <p className={clsx(text, 'mb-0')}>{t.intro}</p>
-      <ol className={styles.steps}>
-        {t.items.map(step => (
-          <li
-            key={step.title}
-            className={clsx(
-              styles.step,
-              'rounded-xl border border-solid border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800',
-            )}
-          >
-            <img className={styles.shot} src={img + step.img} alt={step.alt} />
-            <div className="p-5">
-              <h4 className={clsx(h4, styles.stepTitle)}>{step.title}</h4>
-              <p className={clsx(text, 'mb-0 mt-2')}>{step.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <PlaceholderNote note={note} />
-    </div>
-  )
-}
-
-function Boards({ t }) {
-  return (
-    <div>
-      <h3 className={h3}>{t.title}</h3>
-      <p className={clsx(text, 'mb-4')}>{t.intro}</p>
-      <div className={styles.tableWrap}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>{t.head.board}</th>
-              <th>{t.head.chip}</th>
-              <th>{t.head.status}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {BOARDS.map(board => (
-              <tr key={board.name}>
-                <td>
-                  <b>{board.name}</b>
-                  {board.note && (
-                    <>
-                      <br />
-                      <span className={clsx(text, 'text-sm')}>{t.eyeNote}</span>
-                    </>
-                  )}
-                </td>
-                <td>
-                  <code className="whitespace-nowrap">{board.chip}</code>
-                </td>
-                <td>
-                  <span
-                    className={clsx(
-                      'inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-bold',
-                      board.active
-                        ? 'bg-green text-white dark:bg-emerald-700'
-                        : 'border border-solid border-gray-300 bg-gray-100 text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300',
-                    )}
-                  >
-                    {board.active ? t.active : t.maintenance}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  )
-}
-
 function CallToAction({ t }) {
   const button =
     'inline-flex min-h-[44px] items-center rounded-xl px-6 font-medium !no-underline shadow-lg transition-all duration-300'
@@ -290,8 +202,6 @@ export default function BlocklyOverview() {
   const tabs = [
     { label: t.tabs.categories, render: () => <Categories t={t.categories} /> },
     { label: t.tabs.features, render: () => <Features t={t.features} img={img} /> },
-    { label: t.tabs.steps, render: () => <Steps t={t.steps} img={img} note={t.placeholderNote} /> },
-    { label: t.tabs.boards, render: () => <Boards t={t.boards} /> },
   ]
   const [activeTab, setActiveTab] = useState(tabs[0].label)
 

@@ -18,8 +18,6 @@ const de = {
   tabs: {
     categories: 'Kategorien',
     features: 'Funktionen',
-    steps: 'Ablauf',
-    boards: 'Boards',
   },
   categories: {
     title: 'Jede Farbe ist eine Kategorie',
@@ -46,31 +44,6 @@ const de = {
       audio: 'Audio',
     },
     note: 'Die Kategorien entsprechen dem Werkzeugkasten der senseBox MCU S2. Seriell, Eingang/Ausgang, Motoren, Webserver und Audio findest du dort unter „Erweitert“. Bei anderen Boards sieht der Werkzeugkasten etwas anders aus.',
-  },
-  steps: {
-    title: 'Vom Block zum Board in drei Schritten',
-    intro:
-      'Alles läuft im Browser. Der Code wird auf dem senseBox-Compiler übersetzt, das fertige Programm landet per USB auf dem Board.',
-    items: [
-      {
-        img: 'schritt-1-bloecke.svg',
-        alt: 'Ein Block wird aus dem Werkzeugkasten gezogen',
-        title: 'Blöcke zusammenstecken',
-        text: 'Blöcke aus dem Werkzeugkasten auf die Arbeitsfläche ziehen und in den Setup- oder Loop-Block stecken. Nur passende Blöcke rasten ein.',
-      },
-      {
-        img: 'schritt-2-kompilieren.svg',
-        alt: 'Dialog beim Kompilieren',
-        title: 'Kompilieren',
-        text: 'Ein Klick schickt den erzeugten Arduino-Code an den Compiler. Fehler zeigt Blockly direkt an.',
-      },
-      {
-        img: 'schritt-3-uebertragen.svg',
-        alt: 'Upload auf die senseBox',
-        title: 'Auf die senseBox übertragen',
-        text: 'Das Programm geht per WebSerial oder über die senseBox Connect App auf das Board und läuft sofort los.',
-      },
-    ],
   },
   features: {
     title: 'Mehr als eine Arbeitsfläche',
@@ -117,23 +90,12 @@ const de = {
       },
     ],
   },
-  boards: {
-    title: 'Für welche senseBox?',
-    intro:
-      'Beim Start wählt man das Board. Blockly passt danach Werkzeugkasten, Pins und Compiler-Einstellungen an.',
-    head: { board: 'Board', chip: 'Chip', status: 'Status' },
-    active: 'aktiv',
-    maintenance: 'nur Wartung',
-    eyeNote: 'Board mit Kamera',
-  },
   close: {
     title: 'Direkt im Browser ausprobieren',
     text: 'Blockly öffnen, Board wählen und den ersten Sensorwert auf dem Display anzeigen. Ein Konto braucht man erst zum Speichern in der Cloud.',
     openBlockly: 'Blockly öffnen',
     tutorials: 'Tutorials ansehen',
   },
-  placeholderNote:
-    'Alle Bilder auf dieser Seite sind Platzhalter für Screenshots der Oberfläche.',
 }
 
 const en = {
@@ -152,8 +114,6 @@ const en = {
   tabs: {
     categories: 'Categories',
     features: 'Features',
-    steps: 'Workflow',
-    boards: 'Boards',
   },
   categories: {
     title: 'Every colour is a category',
@@ -180,31 +140,6 @@ const en = {
       audio: 'Audio',
     },
     note: 'The categories match the toolbox of the senseBox MCU S2. Serial, Input/Output, Motors, Web server and Audio are under “Advanced” there. The toolbox looks slightly different for other boards.',
-  },
-  steps: {
-    title: 'From block to board in three steps',
-    intro:
-      'Everything runs in the browser. The code is translated on the senseBox compiler, and the finished program is uploaded to the board via USB.',
-    items: [
-      {
-        img: 'schritt-1-bloecke.svg',
-        alt: 'A block is dragged out of the toolbox',
-        title: 'Snap blocks together',
-        text: 'Drag blocks from the toolbox onto the workspace and snap them into the setup or loop block. Only matching blocks fit together.',
-      },
-      {
-        img: 'schritt-2-kompilieren.svg',
-        alt: 'Dialog while compiling',
-        title: 'Compile',
-        text: 'One click sends the generated Arduino code to the compiler. Blockly shows errors right away.',
-      },
-      {
-        img: 'schritt-3-uebertragen.svg',
-        alt: 'Upload to the senseBox',
-        title: 'Upload to the senseBox',
-        text: 'The program reaches the board via WebSerial or the senseBox Connect app and starts running immediately.',
-      },
-    ],
   },
   features: {
     title: 'More than a workspace',
@@ -251,23 +186,12 @@ const en = {
       },
     ],
   },
-  boards: {
-    title: 'Which senseBox?',
-    intro:
-      'You choose the board at the start. Blockly then adjusts the toolbox, pins and compiler settings.',
-    head: { board: 'Board', chip: 'Chip', status: 'Status' },
-    active: 'active',
-    maintenance: 'maintenance only',
-    eyeNote: 'Board with camera',
-  },
   close: {
     title: 'Try it right in your browser',
     text: 'Open Blockly, choose a board and show your first sensor value on the display. You only need an account to save to the cloud.',
     openBlockly: 'Open Blockly',
     tutorials: 'View tutorials',
   },
-  placeholderNote:
-    'All images on this page are placeholders for screenshots of the interface.',
 }
 
 export default { de, en }
