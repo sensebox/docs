@@ -1,0 +1,41 @@
+---
+sidebar_position: 14
+title: Eigene Funktionen
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as functions from '@site/src/components/BlocklyFrame/examples/eigene-funktionen'
+
+# Eigene Funktionen
+
+Mit **eigenen Funktionen** fasst du mehrere Blöcke unter einem Namen zusammen. Statt dieselben Blöcke mehrmals zu bauen, rufst du die Funktion einfach an mehreren Stellen auf. Das macht Programme kürzer und übersichtlicher.
+
+## Funktion definieren
+
+Der Block `Funktion definieren` legt eine neue Funktion an. Er steht für sich auf der Arbeitsfläche, nicht in `Setup()` oder `Endlosschleife()`.
+
+- **Funktion:** der Name, unter dem du die Funktion später aufrufst
+- **Rückgabe:** ob die Funktion einen Wert zurückgibt, zum Beispiel eine Zahl (`int`), eine Kommazahl (`float`), einen Text (`String`) oder wahr/falsch (`boolean`). Bei `keine (void)` führt sie nur Blöcke aus.
+- **Parameter 1 bis 3:** Werte, die du der Funktion beim Aufruf mitgibst. Lass Name und Typ (`--`) leer, wenn du keine Parameter brauchst.
+- **Code:** die Blöcke, die die Funktion ausführt
+
+<BlocklyFrame height={230} xml={functions.define} />
+
+## Funktion aufrufen
+
+Der Block `Rufe Funktion auf` führt die Funktion mit dem eingetragenen Namen aus. Hat die Funktion Parameter, erscheinen am Block passende Eingänge.
+
+<BlocklyFrame height={60} xml={functions.call} />
+
+## Funktionswert
+
+Der Block `Funktionswert` ruft eine Funktion mit Rückgabewert auf und liefert das Ergebnis. Du kannst ihn überall anstecken, wo ein Wert erwartet wird, zum Beispiel in einer Bedingung.
+
+<BlocklyFrame height={60} xml={functions.callExpression} />
+
+## Beispiel: Blinken als Funktion
+
+Die Funktion `blinken` schaltet die eingebaute LED für eine halbe Sekunde an und wieder aus. Die `Endlosschleife()` ruft sie immer wieder auf.
+
+<BlocklyFrame height={380} openInBlockly xml={functions.example} />

@@ -17,13 +17,13 @@ const DocSidebarMobileSecondaryMenu = ({ sidebar, path }) => {
   useEffect(() => {
     // filter sidebar through the board
     // if board is not empty, filter the sidebar
-    const toFilter = sideBar.filter((item) => item.label === board);
+    const toFilter = sidebar.filter((item) => item.label === board);
     if (toFilter.length === 0) {
       setSideBar(sidebar);
     } else {
       setSideBar(toFilter);
     }
-  }, [board]);
+  }, [board, sidebar]);
 
   return (
     <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, "menu__list")}>

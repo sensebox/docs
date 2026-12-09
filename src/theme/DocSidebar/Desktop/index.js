@@ -21,13 +21,13 @@ function DocSidebarDesktop({ path, sidebar, onCollapse, isHidden }) {
   useEffect(() => {
     // filter sidebar through the board
     // if board is not empty, filter the sidebar
-    const toFilter = sideBar.filter(item => item.label === board)
+    const toFilter = sidebar.filter(item => item.label === board)
     if (toFilter.length === 0) {
       setSideBar(sidebar)
     } else {
       setSideBar(toFilter)
     }
-  }, [board])
+  }, [board, sidebar])
 
   return (
     <div

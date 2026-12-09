@@ -1,0 +1,32 @@
+---
+sidebar_position: 11
+title: Serial monitor
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as serial from '@site/src/components/BlocklyFrame/examples/seriell'
+
+# Serial monitor
+
+Through the serial interface, the senseBox sends texts and measurements to the computer via USB. In the **serial monitor** you can see what your program is doing. This is especially helpful for finding errors. You find the blocks in the toolbox under **Advanced → Serial**.
+
+## Start the serial monitor
+
+The `Setup … speed to … bps` block starts the serial interface. Choose `Serial` for the USB connection and a speed, for example `9600`. The block belongs in `Setup()`.
+
+<BlocklyFrame height={70} xml={serial.init} />
+
+> Set the same speed (baud rate) in the serial monitor as in the block. Otherwise you only see unreadable characters.
+
+## Write to the serial monitor
+
+The `print` block outputs a value on the serial monitor, for example a text, a number or a measurement. If **add new line** is checked, each output starts a new line.
+
+<BlocklyFrame height={70} xml={serial.print} />
+
+## Example: printing the temperature
+
+The program writes the measured temperature to the serial monitor every second.
+
+<BlocklyFrame height={260} openInBlockly xml={serial.example} />
