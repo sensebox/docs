@@ -72,6 +72,10 @@
 /* 16:10 frame, screenshot anchored top left */
 .frame {
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: #fff;

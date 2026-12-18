@@ -5,7 +5,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import { NavGreen, NavWhite } from '@site/src/components/Nav/Nav'
 import ButtonWithText from '@site/src/components/ButtonWithText/ButtonWithText'
-import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
+import ImageWithText, { ImageLightbox } from '@site/src/components/ImageWithText/ImageWithText'
 import content from './content'
 import styles from './styles.module.css'
 
@@ -106,6 +106,7 @@ const FEATURE_LINK = {
 }
 
 function Features({ t, img }) {
+  const [zoomed, setZoomed] = useState(null)
   return (
     <div>
       <h3 className={h3}>{t.title}</h3>
@@ -120,14 +121,13 @@ function Features({ t, img }) {
                 'overflow-hidden rounded-xl border border-solid border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800',
               )}
             >
-              <a
+              <button
+                type="button"
                 className={clsx(styles.frame, FEATURE_FRAME[feature.img])}
-                href={img + feature.img}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => setZoomed(feature)}
               >
                 <img src={img + feature.img} alt={feature.alt} loading="lazy" />
-              </a>
+              </button>
               <div className="flex flex-1 flex-col p-4">
                 <h4 className={clsx(h4, 'text-base')}>{feature.title}</h4>
                 <p className={clsx(text, 'mb-0 mt-1 text-sm')}>{feature.text}</p>
@@ -148,6 +148,14 @@ function Features({ t, img }) {
           )
         })}
       </div>
+      {zoomed && (
+        <ImageLightbox
+          src={img + zoomed.img}
+          alt={zoomed.alt}
+          title={zoomed.title}
+          onClose={() => setZoomed(null)}
+        />
+      )}
     </div>
   )
 }
