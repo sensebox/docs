@@ -19,6 +19,12 @@ const config = {
   onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
 
+  customFields: {
+    // Set by scripts/render-blockly.mjs: <BlocklyFrame> then writes its
+    // examples into the HTML, so the script can render them as SVGs
+    blocklyCollect: process.env.BLOCKLY_COLLECT === '1',
+  },
+
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'sensebox', // Usually your GitHub org/user name.

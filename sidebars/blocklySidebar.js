@@ -3,8 +3,8 @@ const blocklySidebar = {
   label: 'Blockly',
   key: 'blockly',
   link: {
-    type: 'generated-index',
-    title: 'Blockly',
+    type: 'doc',
+    id: 'editors/blockly/blockly-overview',
   },
   items: [
     'editors/blockly/blocks/logik',
@@ -16,6 +16,11 @@ const blocklySidebar = {
     'editors/blockly/blocks/web/opensensemap',
     'editors/blockly/blocks/web/wifi',
     'editors/blockly/blocks/zeit',
+    'editors/blockly/blocks/sd',
+    'editors/blockly/blocks/eigene-funktionen',
+    'editors/blockly/blocks/seriell',
+    'editors/blockly/blocks/eingang-ausgang',
+    'editors/blockly/blocks/motoren',
   ],
 }
 

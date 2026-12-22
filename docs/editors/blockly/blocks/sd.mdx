@@ -1,0 +1,52 @@
+---
+sidebar_position: 10
+title: SD-Karte
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as sd from '@site/src/components/BlocklyFrame/examples/sd'
+
+# SD-Karte
+
+Mit den Blöcken der Kategorie **SD** speichert die senseBox Messwerte auf einer microSD-Karte. So kannst du auch ohne Internetverbindung messen und die Daten später am Computer auswerten oder auf die openSenseMap hochladen. Die senseBox MCU S2 hat einen microSD-Steckplatz direkt auf dem Board, mehr dazu unter [SD-Karte](/docs/hardware/sd).
+
+## Erstelle Datei auf SD-Karte
+
+Der Block `Erstelle Datei auf SD-Karte` legt eine neue Datei an. Unter **Dateiname** gibst du den Namen ein, dahinter wählst du die Endung `txt` oder `csv`. Lege die Datei im `Setup()` an, damit sie existiert, bevor du hineinschreibst.
+
+<BlocklyFrame height={90} xml={sd.createFile} />
+
+> Der Dateiname darf **höchstens 8 Zeichen** lang sein. Längere Namen kürzt Blockly im Programmcode und zeigt am Block eine Warnung.
+
+## Öffne eine Datei auf der SD-Karte
+
+Der Block `Öffne eine Datei auf der SD-Karte` öffnet eine vorhandene Datei. Alle Blöcke, die du in den Block steckst, schreiben in diese Datei. Am Ende des Blocks wird die Datei automatisch wieder geschlossen.
+
+<BlocklyFrame height={130} xml={sd.openFile} />
+
+## Schreibe Daten auf SD-Karte
+
+Der Block `Schreibe Daten auf SD-Karte` schreibt einen Wert in die geöffnete Datei, zum Beispiel einen Messwert oder einen Text. Ist **Zeilenumbruch** angehakt, beginnt nach jedem Wert eine neue Zeile.
+
+<BlocklyFrame height={80} xml={sd.writeFile} />
+
+> Der Block funktioniert nur innerhalb von `Öffne eine Datei auf der SD-Karte`. Sonst zeigt Blockly eine Warnung.
+
+## Datei existiert bereits
+
+Der Block `Datei existiert bereits` prüft, ob eine Datei schon auf der Karte liegt. Er gibt `wahr` oder `falsch` zurück und lässt sich zum Beispiel in einen `wenn, mache`-Block stecken, damit eine Datei nicht doppelt angelegt wird.
+
+<BlocklyFrame height={80} xml={sd.exists} />
+
+## CSV-Datei für die openSenseMap
+
+Mit `Erstelle CSV-Datei für openSenseMap` und `Speichere Messwert` speicherst du Messwerte so, dass du sie später auf die [openSenseMap](https://opensensemap.org) hochladen kannst. Unter **Sensor ID** trägst du die ID des Sensors aus deiner senseBox auf der openSenseMap ein. Bei einer mobilen senseBox kommen Felder für die GPS-Position dazu.
+
+<BlocklyFrame height={170} xml={sd.osem} />
+
+## Beispiel: Temperatur speichern
+
+Das Programm legt beim Start die Datei `daten.csv` an und schreibt danach jede Sekunde die Temperatur in eine neue Zeile.
+
+<BlocklyFrame height={300} openInBlockly xml={sd.example} />

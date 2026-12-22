@@ -4,6 +4,7 @@ title: LED
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
 import Layout from "@site/src/Layout";
 import { useBoardStore } from "@site/src/lib/stores/store";
 
@@ -11,7 +12,15 @@ import { useBoardStore } from "@site/src/lib/stores/store";
 
 Mit dem `LED an digitalen Pin`-Block kannst du eine an einem der sechs digitalen Pins angeschlossene LED ansteuern. Im Dropdown-Menü **Pin** wählst du den jeweiligen Pin aus und unter **Status**, ob die LED ein- oder ausgeschaltet werden soll.
 
-![](/img/blockly-bilder/led/blockly-led-1.svg)
+<BlocklyFrame
+  height={50}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+  <block type="sensebox_led">
+    <field name="PIN">1</field>
+    <field name="STAT">HIGH</field>
+  </block>
+</xml>`}
+/>
 
 {useBoardStore((state)=>state.board === 'MCU' && (
 
@@ -20,15 +29,67 @@ Mit dem `LED an digitalen Pin`-Block kannst du eine an einem der sechs digitalen
     {" "}
     Mit dem <code>RGB-LED</code>Block kannst du eine an einem der sechs digitalen
     Pins angeschlossene RGB-LED ansteuern. Im Dropdown-Menü <b>Pin</b> wählst du
-    den jeweiligen Pin aus. An die Blockabschnitte <b>rot</b>, <b>grün</b> und <b>
-      blau
-    </b> können Zahlen von 0 bis 255 angeknüpft werden, um die Intesität der verschiedenen
+    den jeweiligen Pin aus. An den Blockabschnitt <b>Farbe</b> hängst du den Block
+    <code>Farbe mit</code> aus der Kategorie <code>LED</code> an. An dessen Abschnitte
+    <b>rot</b>, <b>grün</b> und <b>blau</b> können Zahlen von 0 bis 255 angeknüpft werden, um die Intesität der verschiedenen
     Farbanteile festzulegen. Bei einem Wert von 0 ist kein Farbanteil vorhanden,
     bei einem Wert von 255 ist der maximale Farbanteil vorhanden.{" "}
   </p>
-  <img src="/img/blockly-bilder/led/blockly-led-2.svg" />
+  <BlocklyFrame
+    height={128}
+    xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+    <block type="sensebox_rgb_led">
+      <field name="PIN">1</field>
+      <value name="COLOR">
+        <block type="colour_rgb">
+          <value name="RED">
+            <block type="math_number">
+              <field name="NUM">0</field>
+            </block>
+          </value>
+          <value name="GREEN">
+            <block type="math_number">
+              <field name="NUM">0</field>
+            </block>
+          </value>
+          <value name="BLUE">
+            <block type="math_number">
+              <field name="NUM">0</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+  </xml>`}
+  />
   <p> Der Farbcode für senseBox Grün lautet zum Beispiel: </p>
-  <img src="/img/blockly-bilder/led/blockly-led-3.svg" />
+  <BlocklyFrame
+    height={128}
+    xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU">
+    <block type="sensebox_rgb_led">
+      <field name="PIN">1</field>
+      <value name="COLOR">
+        <block type="colour_rgb">
+          <value name="RED">
+            <block type="math_number">
+              <field name="NUM">175</field>
+            </block>
+          </value>
+          <value name="GREEN">
+            <block type="math_number">
+              <field name="NUM">78</field>
+            </block>
+          </value>
+          <value name="BLUE">
+            <block type="math_number">
+              <field name="NUM">71</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+  </xml>`}
+  />
 </div>
 ))}
 
@@ -41,13 +102,47 @@ Mit dem `LED an digitalen Pin`-Block kannst du eine an einem der sechs digitalen
     {" "}
     RGB-LED initialisieren{" "}
   </code> auf dem Port <code> on Board </code> initialisiert werden.
-  <img src="/img/blockly-bilder/led/rgbleds2.png" />
+  <BlocklyFrame
+    height={128}
+    xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+    <block type="sensebox_ws2818_led_init">
+      <field name="Port">1</field>
+      <value name="BRIGHTNESS">
+        <block type="math_number">
+          <field name="NUM">30</field>
+        </block>
+      </value>
+      <value name="NUMBER">
+        <block type="math_number">
+          <field name="NUM">1</field>
+        </block>
+      </value>
+    </block>
+  </xml>`}
+  />
 
     <p> Über den Block <code> Setze RGB-LED </code> kann die Farbe der LED festgelegt werden. </p>
     <p>
     An den Abschnitt <code> Farbe </code> kannst du dir aus der Kategorie <code> LED </code> den Block für Farbe aussuchen und eine Farbe auswählen.
     </p>
-        <img src="/img/blockly-bilder/led/rgbleds2set.png" />
+        <BlocklyFrame
+          height={128}
+          xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+          <block type="sensebox_ws2818_led">
+            <field name="Port">1</field>
+            <value name="POSITION">
+              <block type="math_number">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <value name="COLOR">
+              <block type="colour_picker">
+                <field name="COLOUR">#00ff00</field>
+              </block>
+            </value>
+          </block>
+        </xml>`}
+        />
 
 </div>
 ))}

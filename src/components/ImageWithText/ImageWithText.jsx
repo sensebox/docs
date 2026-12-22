@@ -1,21 +1,59 @@
 import { cx } from 'class-variance-authority'
 import React, { useState, useEffect } from 'react'
 
-function ImageWithTitle({ src, alt, title, size }) {
-  const [isOpen, setIsOpen] = useState(false)
+// Fullscreen overlay with the enlarged image. Closes on click outside,
+// on the image or on the × button.
+export function ImageLightbox({ src, alt, title, onClose }) {
   const [isAnimating, setIsAnimating] = useState(false)
 
   useEffect(() => {
-    if (isOpen) {
-      // Trigger animation nach dem Mounten
-      requestAnimationFrame(() => setIsAnimating(true))
-    }
-  }, [isOpen])
+    // Trigger animation nach dem Mounten
+    requestAnimationFrame(() => setIsAnimating(true))
+  }, [])
 
   const handleClose = () => {
     setIsAnimating(false)
-    setTimeout(() => setIsOpen(false), 200)
+    setTimeout(onClose, 200)
   }
+
+  return (
+    <div
+      className={cx(
+        'fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 transition-opacity duration-200',
+        isAnimating ? 'opacity-100' : 'opacity-0'
+      )}
+      onClick={handleClose}
+    >
+      <button
+        className="absolute right-4 top-4 text-3xl text-white transition-colors hover:text-gray-300"
+        onClick={handleClose}
+        aria-label="Schließen"
+      >
+        ×
+      </button>
+      <div
+        className={cx(
+          'flex flex-col items-center transition-all duration-200',
+          isAnimating ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <img
+          className="max-h-[85vh] max-w-[90vw] cursor-zoom-out object-contain"
+          src={src}
+          alt={alt}
+          onClick={handleClose}
+        />
+        {title && (
+          <p className="mt-3 text-center text-sm text-white/90">{title}</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function ImageWithTitle({ src, alt, title, size }) {
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
     <>
@@ -38,38 +76,12 @@ function ImageWithTitle({ src, alt, title, size }) {
       </div>
 
       {isOpen && (
-        <div
-          className={cx(
-            'fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 transition-opacity duration-200',
-            isAnimating ? 'opacity-100' : 'opacity-0'
-          )}
-          onClick={handleClose}
-        >
-          <button
-            className="absolute right-4 top-4 text-3xl text-white transition-colors hover:text-gray-300"
-            onClick={handleClose}
-            aria-label="Schließen"
-          >
-            ×
-          </button>
-          <div
-            className={cx(
-              'flex flex-col items-center transition-all duration-200',
-              isAnimating ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
-            )}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              className="max-h-[85vh] max-w-[90vw] cursor-zoom-out object-contain"
-              src={src}
-              alt={alt}
-              onClick={handleClose}
-            />
-            {title && (
-              <p className="mt-3 text-center text-sm text-white/90">{title}</p>
-            )}
-          </div>
-        </div>
+        <ImageLightbox
+          src={src}
+          alt={alt}
+          title={title}
+          onClose={() => setIsOpen(false)}
+        />
       )}
     </>
   )

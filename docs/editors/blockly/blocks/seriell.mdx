@@ -1,0 +1,32 @@
+---
+sidebar_position: 11
+title: Serieller Monitor
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as serial from '@site/src/components/BlocklyFrame/examples/seriell'
+
+# Serieller Monitor
+
+Über die serielle Schnittstelle schickt die senseBox Texte und Messwerte per USB an den Computer. Im **seriellen Monitor** siehst du so, was dein Programm gerade macht. Das hilft vor allem bei der Fehlersuche. Die Blöcke findest du im Werkzeugkasten unter **Erweitert → Seriell**.
+
+## Seriellen Monitor starten
+
+Der Block `Setup … Übertragungsgeschwindigkeit zu … bps` startet die serielle Schnittstelle. Wähle `Serial` für die Verbindung über USB und eine Geschwindigkeit, zum Beispiel `9600`. Der Block gehört ins `Setup()`.
+
+<BlocklyFrame height={70} xml={serial.init} />
+
+> Stelle im seriellen Monitor dieselbe Geschwindigkeit (Baudrate) ein wie im Block. Sonst erscheinen nur unlesbare Zeichen.
+
+## Auf den seriellen Monitor schreiben
+
+Der Block `schreibe` gibt einen Wert auf dem seriellen Monitor aus, zum Beispiel einen Text, eine Zahl oder einen Messwert. Ist **neue Zeile hinzufügen** angehakt, beginnt nach jeder Ausgabe eine neue Zeile.
+
+<BlocklyFrame height={70} xml={serial.print} />
+
+## Beispiel: Temperatur ausgeben
+
+Das Programm schreibt jede Sekunde die gemessene Temperatur auf den seriellen Monitor.
+
+<BlocklyFrame height={260} openInBlockly xml={serial.example} />

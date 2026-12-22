@@ -3,6 +3,9 @@ sidebar_position: 4
 title: Telegram
 hide_title: false
 ---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 # Telegram
 
 ## Telegram
@@ -12,15 +15,41 @@ Mit [Telegram](https://www.telegram.org) kannst du einen Chatbot bauen, der dir 
 
 Mit dem `Telegram Bot initialisieren`-Block wird im Setup() die senseBox darauf vorbereitet, Daten auf Anfrage an den Chatbot zu senden. Im Textfeld "Token" musst du den beim Erstellen deines Chatbots angezeigten Token eintragen.
 
-![](/img/blockly-bilder/web-telegram/blockly-Web-Telegram-1.svg)
+<BlocklyFrame
+  height={76}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_telegram">
+    <field name="telegram_token">token</field>
+  </block>
+</xml>`}
+/>
 
 Anschließend kann mit dem Block `Telegram mache` in der Endlosschleife() programmiert werden, was genau der Chatbot ausführen soll.
 
-![](/img/blockly-bilder/web-telegram/blockly-Web-Telegram-2.svg)
+<BlocklyFrame
+  height={83}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_telegram_do"></block>
+</xml>`}
+/>
 
 Die Blöcke `Bei Nachricht` und `Sende Nachricht` können im freien Blockabschnitt des `Telegam mache`-Blocks platziert werden, um festzulegen, was die senseBox beim Empfang einer bestimmten Nachricht ausführen soll.
 
-![](/img/blockly-bilder/web-telegram/blockly-Web-Telegram-3.svg) ![](/img/blockly-bilder/web-telegram/blockly-Web-Telegram-4.svg)
+<BlocklyFrame
+  height={109}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_telegram_do_on_message">
+    <field name="telegram_message">/message</field>
+  </block>
+</xml>`}
+/>
+
+<BlocklyFrame
+  height={75}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_telegram_send"></block>
+</xml>`}
+/>
 
 
 

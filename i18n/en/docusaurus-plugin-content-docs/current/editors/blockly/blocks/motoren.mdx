@@ -1,0 +1,38 @@
+---
+sidebar_position: 13
+title: Motors
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as motors from '@site/src/components/BlocklyFrame/examples/motoren'
+
+# Motors
+
+With the blocks in the **Motors** category you control a servo motor. A servo turns to an exact angle between 0 and 180 degrees, for example for a pointer, a barrier or a flap. You find the blocks in the toolbox under **Advanced → Motors**.
+
+## Connecting a servo motor
+
+A servo motor has three wires:
+
+- **orange** (signal): to a digital pin, for example `IO2`
+- **red** (plus): to `5V`
+- **brown or black** (minus): to `GND`
+
+## Initialize servo motor
+
+The `Initialize Servo Motor` block sets up the servo at the selected pin. It belongs in `Setup()`.
+
+<BlocklyFrame height={90} xml={motors.begin} />
+
+## Move servo motor
+
+The `Move Servo Motor` block turns the servo at the selected pin to the angle under **Degrees**. Values between `0` and `180` are allowed.
+
+<BlocklyFrame height={120} xml={motors.moveServo} />
+
+## Example: moving a servo back and forth
+
+The servo at `IO2` turns to 0 and to 180 degrees in turn and waits one second in between.
+
+<BlocklyFrame height={380} openInBlockly xml={motors.example} />

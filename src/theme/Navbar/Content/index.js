@@ -81,6 +81,8 @@ const BoardDropdown = () => {
       co2: ":CO2 Ampel",
       mini: ":mini",
       basic: "basic",
+      blockly: "Blockly",
+      glossar: "Glossar",
     };
 
     // Überprüfen, ob der Suchbegriff gültig ist, und Board setzen

@@ -4,6 +4,8 @@ title: Variablen
 hide_title: false
 ---
 
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+
 # Variablen
 
 ## Allgemeines
@@ -11,18 +13,133 @@ Variablen sind Platzhalter für Zahlen, Buchstaben und Zeichenketten. Das bedeut
 
 Variablen lassen sich durch den `Schreibe Element`-Block definieren.
 
-![](/img/blockly-bilder/variablen/blockly-variablen-1.svg)
+<BlocklyFrame
+  height={50}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <variables>
+    <variable type="int" id="varElement">Element</variable>
+  </variables>
+  <block type="variables_set_dynamic">
+    <field name="VAR" id="varElement" variabletype="int">Element</field>
+  </block>
+</xml>`}
+/>
 
 Im Drodown-Menü des Blocks lässt sich die Variable umbenennen und eine neue Variable erstellen.
 
 ## Beispiel
 Nach einem Fußballspiel soll in einer Variable gespeichert werden, wie viele Tore gefallen sind. Diese Variable wird dann auf dem Display angezeigt.
 
-![](/img/blockly-bilder/variablen/blockly-variablen-2.svg)
+<BlocklyFrame
+  height={366}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <variables>
+    <variable type="int" id="varTore">Tore</variable>
+  </variables>
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_display_beginDisplay">
+        <next>
+          <block type="variables_set_dynamic">
+            <field name="VAR" id="varTore" variabletype="int">Tore</field>
+            <value name="VALUE">
+              <block type="math_number">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_display_show">
+        <statement name="SHOW">
+          <block type="sensebox_display_printDisplay">
+            <field name="COLOR">WHITE,BLACK</field>
+            <field name="SIZE">1</field>
+            <field name="X">0</field>
+            <field name="Y">0</field>
+            <value name="printDisplay">
+              <block type="variables_get_dynamic">
+                <field name="VAR" id="varTore" variabletype="int">Tore</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="sensebox_display_clearDisplay"></block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 Um das einfache Beispiel etwas zu erweitern, sollen nun live Punkte dazugezählt werden können. Für jedes gefallene Tor muss der eingebaute Knopf auf der MCU einmal gedrückt werden.
 
-![](/img/blockly-bilder/variablen/blockly-variablen-3.svg)
+<BlocklyFrame
+  height={453}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <variables>
+    <variable type="int" id="varTore">Tore</variable>
+  </variables>
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_display_beginDisplay">
+        <next>
+          <block type="variables_set_dynamic">
+            <field name="VAR" id="varTore" variabletype="int">Tore</field>
+            <value name="VALUE">
+              <block type="math_number">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="controls_if">
+        <value name="IF0">
+          <block type="sensebox_button"></block>
+        </value>
+        <statement name="DO0">
+          <block type="math_change">
+            <field name="VAR" id="varTore" variabletype="int">Tore</field>
+            <value name="DELTA">
+              <block type="math_number">
+                <field name="NUM">1</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="sensebox_display_show">
+            <statement name="SHOW">
+              <block type="sensebox_display_printDisplay">
+                <field name="COLOR">WHITE,BLACK</field>
+                <field name="SIZE">1</field>
+                <field name="X">0</field>
+                <field name="Y">0</field>
+                <value name="printDisplay">
+                  <block type="variables_get_dynamic">
+                    <field name="VAR" id="varTore" variabletype="int">Tore</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="sensebox_display_clearDisplay"></block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
 
 ## Datentypen
 Je nachdem was in einer Variable gespeichert wird, sollte man den richtigen Datentyp festlegen. Den Datentyp legst du mit Hilfe des `als Zeichen`-Blocks fest. Dieser Block wird an einen `Schreibe Element`-Block angeknüpft. Anschließend wird im freien Blockabschnitt der zu speichernde Wert eingefügt und im Dropdown-Menü der Datentyp gewählt.

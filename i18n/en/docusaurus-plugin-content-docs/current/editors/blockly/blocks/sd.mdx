@@ -1,0 +1,52 @@
+---
+sidebar_position: 10
+title: SD card
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import * as sd from '@site/src/components/BlocklyFrame/examples/sd'
+
+# SD card
+
+With the blocks in the **SD** category, the senseBox saves measurements to a microSD card. This lets you measure without an internet connection and analyse the data on a computer later or upload it to the openSenseMap. The senseBox MCU S2 has a microSD slot right on the board, see [SD card](/docs/hardware/sd).
+
+## Create file on SD card
+
+The `Create file on SD-Card` block creates a new file. Enter the name under **file name** and choose the extension `txt` or `csv`. Create the file in `Setup()` so it exists before you write to it.
+
+<BlocklyFrame height={90} xml={sd.createFile} />
+
+> The file name may be **at most 8 characters** long. Blockly shortens longer names in the program code and shows a warning on the block.
+
+## Open a file on the SD card
+
+The `Open a file from SD-Card` block opens an existing file. All blocks you put inside it write to this file. At the end of the block, the file is closed automatically.
+
+<BlocklyFrame height={130} xml={sd.openFile} />
+
+## Write data to SD card
+
+The `Write Data to SD-Card` block writes a value to the open file, for example a measurement or a text. If **line break** is checked, each value starts a new line.
+
+<BlocklyFrame height={80} xml={sd.writeFile} />
+
+> The block only works inside `Open a file from SD-Card`. Otherwise Blockly shows a warning.
+
+## File exists
+
+The `File exists` block checks whether a file is already on the card. It returns `true` or `false` and can be used in an `if, do` block, for example so a file is not created twice.
+
+<BlocklyFrame height={80} xml={sd.exists} />
+
+## CSV file for the openSenseMap
+
+With `Create CSV-file for openSenseMap` and `Save measurement` you save measurements so you can upload them to the [openSenseMap](https://opensensemap.org) later. Under **Sensor ID**, enter the ID of the sensor from your senseBox on the openSenseMap. For a mobile senseBox, fields for the GPS position are added.
+
+<BlocklyFrame height={170} xml={sd.osem} />
+
+## Example: saving the temperature
+
+The program creates the file `daten.csv` at startup and then writes the temperature to a new line every second.
+
+<BlocklyFrame height={300} openInBlockly xml={sd.example} />

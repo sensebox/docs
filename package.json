@@ -12,6 +12,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
+    "blockly:render": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/render-blockly.mjs",
     "crowdin": "crowdin",
     "crowdin:sync": "docusaurus write-translations && crowdin upload && crowdin download"
   },
@@ -63,7 +64,8 @@
     "@babel/preset-react": "^7.26.3",
     "@docusaurus/module-type-aliases": "3.0.0",
     "@docusaurus/types": "3.0.0",
-    "dotenv": "^16.0.1"
+    "dotenv": "^16.0.1",
+    "playwright": "^1.65.2"
   },
   "engines": {
     "node": ">=18.0"

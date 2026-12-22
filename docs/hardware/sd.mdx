@@ -1,0 +1,165 @@
+---
+sidebar_position: 10
+title: SD-Karte
+description: Speichere Daten auf einer microSD-Karte!
+categories: hardware
+hide_title: false
+---
+
+import BlocklyFrame from '@site/src/components/BlocklyFrame'
+import AlertBox from '@site/src/components/AlertBox/AlertBox'
+import ImageWithText from '@site/src/components/ImageWithText/ImageWithText'
+import sdModul from '@site/static/img/mcus2/sd-card-slot.png'
+
+# SD-Modul
+
+<ImageWithText
+  src={sdModul}
+  size="xl"
+  alt="SD Modul"
+  title="Das SD Modul findest du hier auf der rechten Seite der MCU S2"
+/>{' '}
+
+Mit der senseBox kannst du mithilfe des SD-Bees Daten auf einer microSD-Karte speichern, um sie später am Computer auszuwerten.
+
+:::success Modul onBoard
+Das SD-Modul ist auf der MCU S2 verbaut! Du musst hier also nichts weiter
+anschließen.
+:::
+
+## Programmierung (Arduino)
+
+In diesem Sketch werden die Werte von einem Sensor(in diesem Fall der HDC1080) ausgelesen und auf der SD-Karte gespeichert. Wir verwenden hier ein Interval welches alle 60 Sekunden feuert.
+
+```cpp
+#include <SD.h>
+#include <SPI.h>
+#include "FS.h"
+#include <Adafruit_HDC1000.h> // https://github.com/adafruit/Adafruit_HDC1000_Library
+
+const long intervalInterval = 60000;
+long time_startInterval = 0;
+long time_actualInterval = 0;
+
+File Daten;
+Adafruit_HDC1000 hdc = Adafruit_HDC1000();
+SPIClass sdspi = SPIClass();
+
+void setup() {
+
+    pinMode(SD_ENABLE,OUTPUT);
+    digitalWrite(SD_ENABLE,LOW);
+    sdspi.begin(VSPI_SCLK,VSPI_MISO,VSPI_MOSI,VSPI_SS);
+    SD.begin(VSPI_SS,sdspi);
+    Daten = SD.open("/Daten.csv", FILE_WRITE);
+    Daten.close();
+    hdc.begin();
+}
+
+void loop() {
+    time_startInterval = millis();
+    if (time_startInterval > time_actualInterval + intervalInterval)
+    {
+        time_actualInterval = millis();
+        Daten = SD.open("/Daten.csv", FILE_WRITE);
+        Daten.println(hdc.readTemperature());
+        Daten.close();
+    }
+
+}
+
+```
+
+## Programmierung (Blockly)
+
+Mit dem `Erstelle Datei auf SD-Karte`-Block kann im Setup() eine neue Datei auf der SD-Karte erstellt werden. Im Dropdown-Menü des Blocks kann der Name der Datei geändert werden.
+
+<BlocklyFrame
+  height={149}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_sd_create_file">
+        <field name="extension">csv</field>
+        <value name="FILENAME">
+          <block type="text">
+            <field name="TEXT">Data</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
+
+Mit dem `Öffne Datei auf SD-Karte`-Block kann anschließend in der Endlosschleife die zuvor erstellte Datei geöffnet werden.
+
+<BlocklyFrame
+  height={109}
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="sensebox_sd_open_file">
+    <field name="extension">csv</field>
+    <value name="FILENAME">
+      <block type="text">
+        <field name="TEXT">Data</field>
+      </block>
+    </value>
+    <statement name="SD">
+      <block type="sensebox_sd_write_file">
+        <field name="linebreak">TRUE</field>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
+
+Im freien Blockabschnitt des `Öffne Datei auf SD-Karte`-Blocks kann dann der `Schreibe Daten auf SD-Karte`-Block platziert werden. In diesem kann im freien Blockabschnitt wiederum der zu schreibende Text oder die zu schreibende Zahl platziert werden. Zusätzlich kann durch setzen des Häkchens bei `Zeilenumbruch` festgelegt werden, ob nach jedem Messwert ein Zeilenumbruch eingefügt werden soll oder nicht.
+
+Zusätzlich holen wir aus der Kategorie `Zeit` den Block für ein Interval und aus der Kategorie `Sensoren` den gewünschten Sensor. Danach fügen wir alles zusammen und erhalten folgenden Sketch.
+
+<BlocklyFrame
+  height={279}
+  openInBlockly
+  xml={`<xml xmlns="https://developers.google.com/blockly/xml" board="MCU-S2">
+  <block type="arduino_functions" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="sensebox_sd_create_file">
+        <field name="extension">csv</field>
+        <value name="FILENAME">
+          <block type="text">
+            <field name="TEXT">Data</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="sensebox_interval_timer">
+        <field name="name">Interval</field>
+        <field name="interval">60000</field>
+        <statement name="DO">
+          <block type="sensebox_sd_open_file">
+            <field name="extension">csv</field>
+            <value name="FILENAME">
+              <block type="text">
+                <field name="TEXT">Data</field>
+              </block>
+            </value>
+            <statement name="SD">
+              <block type="sensebox_sd_write_file">
+                <field name="linebreak">TRUE</field>
+                <value name="DATA">
+                  <block type="sensebox_sensor_temp_hum">
+                    <field name="NAME">Temperature</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>`}
+/>
+
+> - [Blockly.senseBox.de](https://blockly.sensebox.de/)
